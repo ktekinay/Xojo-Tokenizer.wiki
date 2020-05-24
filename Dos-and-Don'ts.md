@@ -20,3 +20,6 @@ The included examples show various tokenizers and interpreters that you can foll
   * For example, a calculator might take a group within an equation and convert it to a value.
   * It may replace that group, or anything in that group, with one or more `Tokens` as needed.
   * But **DON'T** replace anything before the start of that group.
+* **DON'T** check to see if a token makes sense in the `GetNextToken` event.
+  * For example, `GetNextEvent` may return an `EndBlockToken` because that is allowed after that `Token`, but there may be no corresponding `BeginBlockToken`.
+  * That's ok, `Parse` or your `Interpreter` should catch that and raise the appropriate exception.
