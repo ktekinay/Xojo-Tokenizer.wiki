@@ -34,13 +34,13 @@ We also define how we will handle the equation string:
 With these in mind we define our `Token` subclasses:
 
 ```Xojo
-ValueToken As M_Token.Token
+NumberToken As M_Token.Token
 OperatorToken As M_Token.Token
 GroupToken As M_Token.BeginBlockToken
 GroupEndToken As M_Token.EndBlockToken
 ```
 
-Implement the `GetNextToken` event for each token. This is where the subclass will examine the byte at the current position and determine the _next_ `Token` that represents it (or them). For example, the `ValueToken` will see if the next byte is `)` and return a `GroupEndToken`, one of the operators and return an `OperatorToken` with its `Value` set to the operator, or neither and return `Nil`. If it does return a `Token`, it will first call `M_Token.AdvancePastWhiteSpace` to leave the `bytePos` at the next available byte that might start a new token.
+Implement the `GetNextToken` event for each token. This is where the subclass will examine the byte at the current position and determine the _next_ `Token` that represents it (or them). For example, the `NumberToken` will see if the next byte is `)` and return a `GroupEndToken`, one of the operators and return an `OperatorToken` with its `Value` set to the operator, or neither and return `Nil`. If it does return a `Token`, it will first call `M_Token.AdvancePastWhiteSpace` to leave the `bytePos` at the next available byte that might start a new token.
 
 That's it. We are now ready to call `M_Token.Parse` on an equation like this:
 
@@ -64,11 +64,11 @@ var result as double = interpreter.Value
 
 The interpreter will be called on every `EndGroupToken` and again at the end of the process. At each stage, it will evaluate the group, then replace those tokens with a single value.
 
-For example, given the equation "(4+5)*2", the interpreter will be called at the end of the group "(4+5)" with these tokens: `GroupToken`, `ValueToken` (=4), `OperatorToken` (=+), `ValueToken` (=5), and `GroupEndToken`. It will confirm that the series meets this pattern and combine those tokens into a single `ValueToken` with a value of 9, leaving the `Token` array with a single token, `ValueToken`.
+For example, given the equation "(4+5)*2", the interpreter will be called at the end of the group "(4+5)" with these tokens: `GroupToken`, `NumberToken` (=4), `OperatorToken` (=+), `NumberToken` (=5), and `GroupEndToken`. It will confirm that the series meets this pattern and combine those tokens into a single `NumberToken` with a value of 9, leaving the `Token` array with a single token, `NumberToken`.
 
-The interpreter will be called again at the end of the equation. Since the initial token given to `Parse` was `new GroupToken`, the initial `GroupToken` starts the array, and since we implemented the `CorrespondingEndToken` event with `return new GroupEndToken`, the array will end with `GroupEndToken`, so the array now looks like: `GroupToken`, `ValueToken` (=9), `OperatorToken` (=*), `ValueToken` (=2), and `GroupEndToken`. The interpreter evaluates that to 18 and replaces all those tokens with a single `ValueToken`.
+The interpreter will be called again at the end of the equation. Since the initial token given to `Parse` was `new GroupToken`, the initial `GroupToken` starts the array, and since we implemented the `CorrespondingEndToken` event with `return new GroupEndToken`, the array will end with `GroupEndToken`, so the array now looks like: `GroupToken`, `NumberToken` (=9), `OperatorToken` (=*), `NumberToken` (=2), and `GroupEndToken`. The interpreter evaluates that to 18 and replaces all those tokens with a single `NumberToken`.
 
-Finally, the interpreter is called at the end of the equation with its `beginBlockIndex` set to -1. At this point, since groups were evaluated and consolidated along the way, all it needs to do is confirm that the array is just a single `ValueToken` and record its value. Anything else would mean an error and it would raise an Exception.
+Finally, the interpreter is called at the end of the equation with its `beginBlockIndex` set to -1. At this point, since groups were evaluated and consolidated along the way, all it needs to do is confirm that the array is just a single `NumberToken` and record its value. Anything else would mean an error and it would raise an Exception.
 
 ### Handling Errors
 
