@@ -1,3 +1,4 @@
+1. [Home](/ktekinay/Xojo-Tokenizer/wiki/)
 1. [Installation](/ktekinay/Xojo-Tokenizer/wiki/Installation)
 1. [Step By Step](/ktekinay/Xojo-Tokenizer/wiki/Step-By-Step)
 1. [How It Works](/ktekinay/Xojo-Tokenizer/wiki/How-It-Works)
