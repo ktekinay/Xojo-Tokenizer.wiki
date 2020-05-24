@@ -3,3 +3,5 @@ The included examples illustrate various tokenizers and interpreters. <u>These a
 * Calculator (interprets simple equations)
 * JSON (emulates the native `ParseJSON`)
 * Integer and Double tokenization (basic example)
+
+See the [Walktrough](/ktekinay/Xojo-Tokenizer/wiki/Walkthrough) for more details.
