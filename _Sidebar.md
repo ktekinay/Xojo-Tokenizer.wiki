@@ -1,7 +1,7 @@
 1. [Home](/ktekinay/Xojo-Tokenizer/wiki/)
 1. [Installation](/ktekinay/Xojo-Tokenizer/wiki/Installation)
-1. [Step By Step](/ktekinay/Xojo-Tokenizer/wiki/Step-By-Step)
 1. [How It Works](/ktekinay/Xojo-Tokenizer/wiki/How-It-Works)
+1. [Step By Step](/ktekinay/Xojo-Tokenizer/wiki/Step-By-Step)
 1. [Byte By Byte](/ktekinay/Xojo-Tokenizer/wiki/Byte-By-Byte)
 1. [Dos and Don'ts](/ktekinay/Xojo-Tokenizer/wiki/Dos-and-Don'ts)
 1. [About Examples](/ktekinay/Xojo-Tokenizer/wiki/About-Examples)
