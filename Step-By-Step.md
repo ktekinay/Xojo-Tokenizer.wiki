@@ -30,3 +30,5 @@ To create your own tokenizer:
   * You may optionally provide an `Interpreter` subclass or an object that has implemented the `InterpreterInterface` interface.
     * The `Interpreter` will be called every time an `EndBlockToken` is encountered and again at the end of the string.
     * It may manipulate or consolidate the `Token` stream within its block. For example, given a string "(4+5)*2", a calculator will be called after the closing parenthesis and may replace the first five tokens, defined as `BeginGroupToken`, `ValueToken`, `OperatorToken`, `ValueToken`, and `EndGroupToken`, with a single `ValueToken` whose value is 9.
+
+See the [API](/ktekinay/Xojo-Tokenizer/API) section for more details.
