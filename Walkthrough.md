@@ -2,12 +2,16 @@ Let's walk through one of these examples, the Calculator.
 
 **NOTE**: *The code below is similar to the example code in the included project, but not the same. You will not be able to copy-and-paste this without modifications to that project.*
 
-We start by defining the allowable tokens: Operators `*`, `/`, `+`, and `-`, and numbers. We will use `(` and `)` to define groups.
+We start by defining the allowable tokens: 
+
+* Operators `*`, `/`, `+`, and `-`.
+* Numbers. 
+* Groups using `(` and `)`.
 
 Next we outline the rules of how the equation string may be laid out:
 
 * Whitespace is irrelevant.
-* The start of the string is a virtual group that encompasses the entire equation.
+* The start of the string is a group that encompasses the entire equation.
 * At the start of the string, or after a `(`, may come another `(` or a number.
 * After a number may come an operator or `)` to close the group.
 * After an operator may come a number or `(` to start another group.
