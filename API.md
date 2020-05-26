@@ -12,23 +12,23 @@ The API is centered around the `M_Token` module.
     * `Constructor`(`bytePos` As `Integer`, `value` As `Variant`)
   * **Events**
     * [`GetName`](#tokengetname-event)() As `String`
-    * [`GetNextToken`](#token.getnexttoken-event)(`mb` As `MemoryBlock`, `p` As `Ptr`, ByRef `bytePos` As `Integer`, `context` As `BeginBlockToken`, `tokens()` As `Token`, `tag` As `Variant`)
+    * [`GetNextToken`](#tokengetnexttoken-event)(`mb` As `MemoryBlock`, `p` As `Ptr`, ByRef `bytePos` As `Integer`, `context` As `BeginBlockToken`, `tokens()` As `Token`, `tag` As `Variant`)
   * **Properties**
-    * [`BytePosition`](#token.byteposition-property) As `Integer`
-    * [`Name`](#token.name-property) As `String`
-    * [`Value`](#token.value-property) As `Variant`
+    * [`BytePosition`](#tokenbyteposition-property) As `Integer`
+    * [`Name`](#tokenname-property) As `String`
+    * [`Value`](#tokenvalue-property) As `Variant`
 * **[`BeginBlockToken`](#beginblocktoken-class)** As `Token`
   * **Events**
     * [`CorrespondingEndBlockToken`](#beginblocktoken.correspondingendblocktoken-event)() As `EndBlockToken`
 * **[`EndBlockToken`](#endblocktoken-class)** As `Token`
   * **Properties**
-    * [`Match`](#endblocktoken.match-property) As `BeginBlockToken`
+    * [`Match`](#endblocktokenmatch-property) As `BeginBlockToken`
 * **[`IgnoreThisToken`](#ignorethistoken-class)** As `Token`
 * **[`Interpreter`](#interpreter-class)**
   * **Methods**
-    * [`Interpret`](#interpreter.interpret-method)(`tokens()` As `Token`, `beginBlockIndex` As `Integer`, `tag` As `Variant`)
+    * [`Interpret`](#interpreterinterpret-method)(`tokens()` As `Token`, `beginBlockIndex` As `Integer`, `tag` As `Variant`)
   * **Events**
-    * [`Interpret`](#interpreter.interpret-event)(`tokens()` As `Token`, `beginBlockIndex` As `Integer`, `tag` As `Variant`)
+    * [`Interpret`](#interpreterinterpret-event)(`tokens()` As `Token`, `beginBlockIndex` As `Integer`, `tag` As `Variant`)
   * **Properties**
     * `Value` As `Variant`
 
