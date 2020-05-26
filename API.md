@@ -11,7 +11,7 @@ The API is centered around the `M_Token` module.
     * `Constructor`()
     * `Constructor`(`bytePos` As `Integer`, `value` As `Variant`)
   * **Events**
-    * [`GetName`](#token-getname-event)() As `String`
+    * [`GetName`](#tokengetname-event)() As `String`
     * [`GetNextToken`](#token.getnexttoken-event)(`mb` As `MemoryBlock`, `p` As `Ptr`, ByRef `bytePos` As `Integer`, `context` As `BeginBlockToken`, `tokens()` As `Token`, `tag` As `Variant`)
   * **Properties**
     * [`BytePosition`](#token.byteposition-property) As `Integer`
