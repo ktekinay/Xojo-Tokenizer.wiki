@@ -19,7 +19,7 @@ The API is centered around the `M_Token` module.
     * [`Value`](#tokenvalue-property) As `Variant`
 * **[`BeginBlockToken`](#beginblocktoken-class)** As `Token`
   * **Events**
-    * [`CorrespondingEndBlockToken`](#beginblocktoken.correspondingendblocktoken-event)() As `EndBlockToken`
+    * [`CorrespondingEndBlockToken`](#beginblocktokencorrespondingendblocktoken-event)() As `EndBlockToken`
 * **[`EndBlockToken`](#endblocktoken-class)** As `Token`
   * **Properties**
     * [`Match`](#endblocktokenmatch-property) As `BeginBlockToken`
