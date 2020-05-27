@@ -61,7 +61,7 @@ Since a `String` will convert to a `MemoryBlock` automatically, you can supply a
 Other than `Parse`, the methods in the `M_Token` module are provided as a convenience.
 
 * The `Advance...` methods will start at the given `bytePos` advance it to the next point that is not a match. They assume single-byte or UTF-8 encoding.
-* `ExtractNumber` will attempt to parse an `Integer` or `Double` starting at the given point and will return that number or `Nil` if one cannot be found. Only if it returns a value will it advance `bytePos`.
+* `ExtractNumber` will attempt to parse an `Integer` or `Double` starting at the given point and will return that number or `Nil` if one cannot be found. Only if it returns a value will it advance `bytePos`. It is more forgiving than the Xojo native methods like `ToDouble`.
 * `NextWord` will return the string from the given `bytePos` until it reaches the next whitespace. If the given `enc` parameter is `Nil`, it will define the TextEncoding of the result as UTF-8.
 * `NextLine` will return the string from the given `bytePos` until it reaches the next EOL and leave `bytePos` pointing at that end-of-line. If the given `enc` parameter is `Nil`, it will define the TextEncoding of the result as UTF-8.
 
