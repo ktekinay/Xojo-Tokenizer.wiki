@@ -45,12 +45,14 @@ The API is centered around the `M_Token` module.
 
 #### Methods
 
+* **[`AdvancePastBytes`](#advancepastbytes-method)**(`mb` As `MemoryBlock`, `p` As `Ptr`, ByRef `bytePos` As `Integer`, `skipBytes()` As `Integer`)
 * **[`AdvancePastSpacesAndTabs`](#advancepastspacesandtabs-method)**(`mb` As `MemoryBlock`, `p` As `Ptr`, ByRef `bytePos` As `Integer`)
 * **[`AdvancePastWhiteSpace`](#advancepastwhitespace-method)**(`mb` As `MemoryBlock`, `p` As `Ptr`, ByRef `bytePos` As `Integer`)
+* **[`AdvanceToNextLine`](#advancetonextline-method)**(`mb` As `MemoryBlock`, `p` As `Ptr`, ByRef `bytePos` As `Integer`)
 * **[`ExtractNumber`](#extractnumber-function)**(`mb` As `MemoryBlock`, `p` As `Ptr`, ByRef `bytePos` As `Integer`) As `Variant`
+* **[`NextLine`](#nextline-function)**(`mb` As `MemoryBlock`, `p` As `Ptr`, ByRef `bytePos` As `Integer`, `enc` As `TextEncoding` = Nil) As `String`
 * **[`NextWord`](#nextword-function)**(`mb` As `MemoryBlock`, `p` As `Ptr`, ByRef `bytePos` As `Integer`, `enc` As `TextEncoding` = Nil) As `String`
-* **[`Parse`](#parse-method)**(`mb` As `MemoryBlock`, ByRef `position` As `Integer`, `startDocumentToken` As `Token`, `tag` As `Variant` = `Nil`, `interpreter` As `InterpreterInterface` = `Nil`) As `Token()`
-* **[`Parse`](#parse-method)**(`mb` As `MemoryBlock`, `startDocumentToken` As `Token`, `tag` As `Variant` = `Nil`, `interpreter` As `InterpreterInterface` = `Nil`) As `Token()`
+* **[`Parse`](#parse-method)**(`mb` As `MemoryBlock`, \[ByRef `position` As `Integer`, \]`startDocumentToken` As `Token`, `tag` As `Variant` = `Nil`, `interpreter` As `InterpreterInterface` = `Nil`) As `Token()`
 
 ## Notes
 
@@ -58,9 +60,10 @@ Since a `String` will convert to a `MemoryBlock` automatically, you can supply a
 
 Other than `Parse`, the methods in the `M_Token` module are provided as a convenience.
 
-* The `Advance...` methods will start at the given `bytePos` advance it to the next point that is not a whitespace.
+* The `Advance...` methods will start at the given `bytePos` advance it to the next point that is not a whitespace. They assume single-byte or UTF-8 encoding.
 * `ExtractNumber` will attempt to parse an `Integer` or `Double` starting at the given point and will return that number or `Nil` if one cannot be found. Only if it returns a value will it advance `bytePos`.
 * `NextWord` will return the string from the given `bytePos` until it reaches the next whitespace. If the given `enc` parameter is `Nil`, it will define the TextEncoding of the result as UTF-8.
+* `NextLine` will return the string from the given `bytePos` until it reaches the next EOL and leave `bytePos` at the first character past the end-of-line. If the given `enc` parameter is `Nil`, it will define the TextEncoding of the result as UTF-8.
 
 None of the methods will overrun the end of the `MemoryBlock`.
 
@@ -172,6 +175,10 @@ The `beginBlockIndex` will be -1 at the end of the string, and will otherwise in
 
 At times it makes sense for the `Interpreter` to consolidate the `Token` array. For example, in an equation, you can calculate values as you go and replace a group with that value. Feel free to do that, but __do not remove items prior to `beginBlockIndex`__. Bad things will happen.
 
+### `AdvancePastBytes` Method
+
+A convenience method to advance `bytePos` past the specified bytes.
+
 ### `AdvancePastSpacesAndTabs` Method
 
 A convenience method that will advance `bytePos` to the next byte that is neither a space or a tab. Note: that may be the starting `bytePos`.
@@ -179,6 +186,12 @@ A convenience method that will advance `bytePos` to the next byte that is neithe
 ### `AdvancePastWhiteSpace` Method
 
 A convenience method that will advance `bytePos` to the next byte that is not a space, tab, linefeed, or return. Note: that may be the starting `bytePos`.
+
+### `AdvanceToNextLine` Method
+
+A convenience method that will advance `bytePos` past the EOL character to the next byte that is not an EOL.
+
+Note: If there are multiple newlines in a row, this will advance past all of them.
 
 ### `ExtractNumber` Function
 
@@ -188,9 +201,19 @@ If no number can be extracted, it will return `Nil`.
 
 The `bytePos` will be advanced beyond the number.
 
+### `NextLine` Function
+
+A convenience method that will extract the line and leave `bytePos` pointing at the next end-of-line character.
+
+Each time it is called, it will automatically advance past end-of-line characters so it can be called in sequence.
+
+If the `enc` parameter is `Nil`, the result will be UTF-8 encoded.
+
 ### `NextWord` Function
 
 A convenience method that will extract the next group of bytes before any whitespace as a string.
+
+Each time it is called, it will automatically advance past whitespace so it can be called in sequence.
 
 If the `enc` parameter is `Nil`, the result will be UTF-8 encoded.
 
