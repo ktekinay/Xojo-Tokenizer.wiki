@@ -45,9 +45,10 @@ The API is centered around the `M_Token` module.
 
 #### Methods
 
-* **[`AdvancePastBytes`](#advancepastbytes-method)**(`mb` As `MemoryBlock`, `p` As `Ptr`, ByRef `bytePos` As `Integer`, `skipBytes()` As `Integer`)
+* **[`AdvancePastBytes`](#advancepastbytes-method)**(`mb` As `MemoryBlock`, `p` As `Ptr`, ByRef `bytePos` As `Integer`, `skipByte` As Byte, ParamArray `skipBytes()` As `Integer`)
 * **[`AdvancePastSpacesAndTabs`](#advancepastspacesandtabs-method)**(`mb` As `MemoryBlock`, `p` As `Ptr`, ByRef `bytePos` As `Integer`)
 * **[`AdvancePastWhiteSpace`](#advancepastwhitespace-method)**(`mb` As `MemoryBlock`, `p` As `Ptr`, ByRef `bytePos` As `Integer`)
+* **[`AdvanceTillBytes`](#advancetillbytes-method)**(`mb` As `MemoryBlock`, `p` As `Ptr`, ByRef `bytePos` As `Integer`, `tillByte` As Byte, ParamArray `tillBytes()` As `Integer`)
 * **[`AdvanceToNextLine`](#advancetonextline-method)**(`mb` As `MemoryBlock`, `p` As `Ptr`, ByRef `bytePos` As `Integer`)
 * **[`ExtractNumber`](#extractnumber-function)**(`mb` As `MemoryBlock`, `p` As `Ptr`, ByRef `bytePos` As `Integer`) As `Variant`
 * **[`NextLine`](#nextline-function)**(`mb` As `MemoryBlock`, `p` As `Ptr`, ByRef `bytePos` As `Integer`, `enc` As `TextEncoding` = Nil) As `String`
@@ -186,6 +187,10 @@ A convenience method that will advance `bytePos` to the next byte that is neithe
 ### `AdvancePastWhiteSpace` Method
 
 A convenience method that will advance `bytePos` to the next byte that is not a space, tab, linefeed, or return. Note: that may be the starting `bytePos`.
+
+### `AdvanceTillBytes` Method
+
+A convenience method to advance `bytePos` until one of the specified bytes.
 
 ### `AdvanceToNextLine` Method
 
